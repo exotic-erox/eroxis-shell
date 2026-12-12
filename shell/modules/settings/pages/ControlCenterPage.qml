@@ -18,7 +18,7 @@ SettingsPage {
         wifi: Tr.t("Wi-Fi"), bluetooth: Tr.t("Bluetooth"), night: Tr.t("Night light"), awake: Tr.t("Keep awake"),
         mic: Tr.t("Microphone"), vpn: Tr.t("VPN"), dnd: Tr.t("Do not disturb"), airplane: Tr.t("Airplane mode"),
         dark: Tr.t("Dark mode"), profile: Tr.t("Power mode"), screenshot: Tr.t("Screenshot"), picker: Tr.t("Color picker"),
-        clipboard: Tr.t("Clipboard"), timer: Tr.t("Timer"), wallpaper: Tr.t("Wallpapers"), lock: Tr.t("Lock")
+        clipboard: Tr.t("Clipboard"), timer: Tr.t("Timer"), wallpaper: Tr.t("Wallpapers"), lock: Tr.t("Lock"), gamemode: Tr.t("Game mode")
     })
     // the ones that are on, in their order, then the ones that are off
     readonly property var allSections: Config.controlSections.concat(ControlLayout.sections.filter(k => !Config.controlSections.includes(k)))

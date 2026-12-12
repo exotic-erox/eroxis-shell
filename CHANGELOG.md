@@ -1,5 +1,23 @@
 # Changes
 
+## 2.0.0
+
+- Power modes: the battery panel, the control center tile and Settings > Idle & power now switch Saver / Balanced /
+  Performance through power-profiles-daemon directly, and say so when it is not running. The installer now starts the daemon.
+- Wallpaper: after the charger is plugged or unplugged, or the screens are reconfigured, the shell asks awww what it is
+  showing and only paints again if that is not the wallpaper (no more blank or wrong wallpaper)
+- Game mode (new): Hyprland animations, blur, shadows and rounding off, the shell's own animations and the visualizer off,
+  Performance power mode on, notifications silenced. It starts by itself for games (Steam, gamescope, Minecraft, Sober) and
+  is a tile in the custom control center (`qs -c eroxis ipc call gamemode toggle`). Settings > Idle & power.
+- Wi-Fi settings (new page): band, channel, power saving, hardware address (stable / random / real), DNS (Cloudflare, Google,
+  Quad9), IPv6, metered connection, connect automatically and forget, for the network you are on
+- Bar color: Settings > Bar > Bar color. Default, taken from the wallpaper (its hue, dark or light to match the theme), or
+  your own hex color
+- Theming: a custom or wallpaper accent is deep on the light theme (it was as light as on the dark one), in the shell and
+  in the Hyprland borders
+- Performance: fewer helper processes on window events, a lighter visualizer
+- Settings: rows light up under the pointer, section titles in the accent, an accent rule under the page title
+
 ## 0.1.1
 
 - Battery: the time remaining now shows as soon as you open the battery panel (it used to wait ten seconds, or stay on

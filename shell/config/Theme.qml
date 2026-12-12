@@ -74,7 +74,9 @@ Singleton {
     readonly property color warning:  ink(palette.peach)
 
     // Dark panels sink below the windows; light ones lift above them.
-    readonly property color glassTint:  isDark ? crust : base
+    readonly property string barMode: Config.theme.barColor
+    readonly property color glassTint: barMode === "wallpaper" ? Palettes.bar(String(WallpaperColors.vibrant), isDark, true)
+        : Palettes.isCustom(barMode) ? Palettes.bar(barMode, isDark, false) : isDark ? crust : base
     readonly property color glass:      glassTint
     readonly property color glassTop:   glassTint
     // Only solid colours: a tint is worked out over what's under it instead of drawn see-through.
@@ -183,7 +185,8 @@ Singleton {
     // Beyond Eroxis's own three, a style is one of Motion.js's presets: the same curves and pace as the windows.
     readonly property var preset: Motion.presets[animStyle] ?? null
     readonly property bool calm: animStyle === "smooth" || animStyle === "snappy" || preset !== null
-    readonly property real speed: Config.theme.animationSpeed * (animStyle === "snappy" ? 1.45 : preset ? preset.speed : 1)
+    property bool quiet: false
+    readonly property real speed: quiet ? 0 : Config.theme.animationSpeed * (animStyle === "snappy" ? 1.45 : preset ? preset.speed : 1)
     function duration(ms) {
         return speed > 0 ? Math.round(ms / speed) : 0;
     }

@@ -47,6 +47,25 @@ SettingsPage {
         title: Tr.t("Performance when plugged in")
         Switch { checked: Config.battery.performanceOnAC; onToggled: on => { Config.battery.performanceOnAC = on; Config.saveSoon(); } }
     }
+    SettingsSection { text: Tr.t("Game mode") }
+    SettingsRow {
+        title: Tr.t("Game mode")
+        Switch { checked: GameMode.active; onToggled: on => { if (on !== GameMode.active) GameMode.toggle(); } }
+    }
+    SettingsRow {
+        title: Tr.t("Start with games")
+        Switch { checked: Config.gameMode.auto; onToggled: on => { Config.gameMode.auto = on; Config.saveSoon(); } }
+    }
+    SettingsRow {
+        title: Tr.t("Silence notifications")
+        Switch { checked: Config.gameMode.silence; onToggled: on => { Config.gameMode.silence = on; Config.saveSoon(); } }
+    }
+    SettingsRow {
+        visible: Power.hasPerformance
+        title: Tr.t("Performance mode")
+        Switch { checked: Config.gameMode.performance; onToggled: on => { Config.gameMode.performance = on; Config.saveSoon(); } }
+    }
+    SettingsSection { text: Tr.t("Power") }
     SettingsRow {
         title: Tr.t("Power mode")
         Choice {

@@ -36,8 +36,7 @@ function M.accent(palette, name)
     if type(name) == "string" and name:match("^#%x%x%x%x%x%x$") then
         local _, _, base_l = hsl(palette.base)
         local h, s = hsl(name:sub(2))
-        if base_l < 0.5 then return from_hsl(h, math.min(0.92, math.max(0.6, s)), 0.77) end
-        return from_hsl(h, math.min(0.92, math.max(0.6, s)), 0.77)
+        return from_hsl(h, math.min(0.92, math.max(0.6, s)), base_l < 0.5 and 0.77 or 0.45)
     end
     return palette[name] or palette.blue
 end

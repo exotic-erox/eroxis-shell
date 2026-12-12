@@ -40,7 +40,7 @@ Singleton {
                 poll.restart();
         }
     }
-    Timer { id: poll; interval: 60; onTriggered: if (!state.running) state.running = true }
+    Timer { id: poll; interval: 150; onTriggered: if (!state.running) state.running = true }
     Process {
         id: state
         command: ["hyprctl", "activewindow", "-j"]

@@ -192,6 +192,8 @@ Scope {
                         text: Tr.t(root.pages.find(p => p.id === Panels.settingsPage)?.label ?? "")
                     }
 
+                    Rectangle { Layout.preferredWidth: 28; Layout.preferredHeight: 3; radius: 2; color: Theme.accent }
+
                     Page { pageId: "appearance"; sourceComponent: Component { AppearancePage {} } }
 
                     Page { pageId: "wallpaper"; sourceComponent: Component { WallpaperPage {} } }
@@ -211,6 +213,8 @@ Scope {
                     Page { pageId: "input"; sourceComponent: Component { InputPage {} } }
 
                     Page { pageId: "displays"; sourceComponent: Component { DisplaysPage {} } }
+
+                    Page { pageId: "wifi"; sourceComponent: Component { WifiPage {} } }
 
                     Page { pageId: "power"; sourceComponent: Component { PowerPage {} } }
 

@@ -185,7 +185,7 @@ QtObject {
     function saveSoon() {}
 }
 """
-SVC_DEFAULTS = {("Accounts", "self"): '({ full: "Erox", name: "erox" })', ("Distro", "label"): '"Eroxis V.0.1.1"', ("Distro", "host"): '"CachyOS"', ("Chrono", "timerActive"): "false", ("Panels", "controlOpen"): "false", ("Brightness", "available"): "false", ("Brightness", "value"): "0.5",
+SVC_DEFAULTS = {("Accounts", "self"): '({ full: "Erox", name: "erox" })', ("Distro", "label"): '"Eroxis V.2.0.0"', ("Distro", "host"): '"CachyOS"', ("Chrono", "timerActive"): "false", ("Panels", "controlOpen"): "false", ("Brightness", "available"): "false", ("Brightness", "value"): "0.5",
                 ("Media", "active"): "null", ("SystemStats", "cpu"): "0.2", ("SystemStats", "memory"): "0.4", ("SystemStats", "disk"): "0.5",
                 ("SystemStats", "temperature"): "40", ("KeepAwake", "active"): "false", ("NightLight", "active"): "false",
                 ("NoiseSuppression", "level"): "0", ("NoiseSuppression", "labels"): "[]"}

@@ -4,7 +4,7 @@
 // is ignored instead of breaking the panel.
 var sections = ["media", "tiles", "sliders", "stats", "calendar", "notifications", "clock", "greeting", "emblem"];
 var defaultSections = ["media", "tiles", "sliders", "stats", "calendar", "notifications"];
-var tiles = ["wifi", "bluetooth", "night", "awake", "mic", "vpn", "dnd", "airplane", "dark", "profile", "screenshot", "picker", "clipboard", "timer", "wallpaper", "lock"];
+var tiles = ["wifi", "bluetooth", "night", "awake", "mic", "vpn", "dnd", "airplane", "dark", "profile", "screenshot", "picker", "clipboard", "timer", "wallpaper", "lock", "gamemode"];
 var defaultTiles = ["wifi", "bluetooth", "night", "awake", "mic", "vpn"];
 var widths = [420, 480, 560, 640];
 

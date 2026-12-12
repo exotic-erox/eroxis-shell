@@ -341,6 +341,7 @@ if [ "$MODE" = uninstall ]; then uninstall; exit 0; fi
 preflight
 [ "$DO_PACKAGES" -eq 1 ] && install_packages
 check_hyprland
+[ -n "$SYSROOT" ] || ! command -v systemctl >/dev/null || as_root systemctl enable --now power-profiles-daemon.service 2>/dev/null || note "Could not start power-profiles-daemon; the power modes need it."
 
 if [ "$MODE" = tape ]; then
     install_system_files

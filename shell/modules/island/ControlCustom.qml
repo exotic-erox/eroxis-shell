@@ -47,7 +47,7 @@ PanelBody {
     function tileComponent(id) {
         return ({ wifi: tile_wifi, bluetooth: tile_bluetooth, night: tile_night, awake: tile_awake, mic: tile_mic, vpn: tile_vpn,
                   dnd: tile_dnd, airplane: tile_airplane, dark: tile_dark, profile: tile_profile, screenshot: tile_screenshot,
-                  picker: tile_picker, clipboard: tile_clipboard, timer: tile_timer, wallpaper: tile_wallpaper, lock: tile_lock })[id] ?? null;
+                  picker: tile_picker, clipboard: tile_clipboard, timer: tile_timer, wallpaper: tile_wallpaper, lock: tile_lock, gamemode: tile_gamemode })[id] ?? null;
     }
     function sectionComponent(id) {
         return ({ media: sec_media, tiles: sec_tiles, sliders: sec_sliders, stats: sec_stats, calendar: sec_calendar,
@@ -423,6 +423,16 @@ PanelBody {
             }
     }
 
+    Component {
+        id: tile_gamemode
+        QuickTile {
+            icon: "gamepad"
+            title: Tr.t("Game mode")
+            subtitle: GameMode.active ? Tr.t("On") : Tr.t("Off")
+            on: GameMode.active
+            onClicked: GameMode.toggle()
+        }
+    }
     Component {
         id: tile_dnd
         QuickTile {

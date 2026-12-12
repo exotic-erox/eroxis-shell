@@ -7,7 +7,7 @@ Singleton {
     id: root
 
     readonly property string file: Config.wallpaperFile()
-    readonly property bool wanted: Config.theme.wallpaperAccent
+    readonly property bool wanted: Config.theme.wallpaperAccent || Config.theme.barColor === "wallpaper"
 
     property bool ready: false
     property color vibrant: "#ffffff"

@@ -167,6 +167,12 @@ Scope {
     }
 
     IpcHandler {
+        target: "gamemode"
+        function toggle(): void { GameMode.toggle() }
+        function status(): string { return GameMode.active ? "on" : "off" }
+    }
+
+    IpcHandler {
         target: "capture"
         function open(): void { Panels.captureOpen = true }
         function toggle(): void { Panels.captureOpen = !Panels.captureOpen }

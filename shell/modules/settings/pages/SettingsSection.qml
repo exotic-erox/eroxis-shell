@@ -7,5 +7,8 @@ Label {
     Layout.topMargin: Theme.space16
     Layout.leftMargin: Theme.space4
     font.weight: Font.Bold
-    font.pixelSize: Theme.fontSizeLabel
+    font.pixelSize: Theme.fontSizeSmall
+    font.capitalization: Font.AllUppercase
+    font.letterSpacing: 0.8
+    color: Theme.accentInk
 }

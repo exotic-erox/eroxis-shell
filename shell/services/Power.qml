@@ -21,8 +21,14 @@ Singleton {
              : p === PowerProfile.Performance ? "power-performance" : "power-balanced");
     }
 
+    readonly property var ids: ["power-saver", "balanced", "performance"]
+
     function set(p) {
+        if (p === profile) return;
         PowerProfiles.profile = p;
+        Quickshell.execDetached(["sh", "-c",
+            'powerprofilesctl set "$1" 2>/dev/null || notify-send -a Eroxis "$2" "$3"',
+            "sh", ids[p] ?? "balanced", Tr.t("Power mode"), Tr.t("power-profiles-daemon is not running")]);
     }
 
     function cycle() {

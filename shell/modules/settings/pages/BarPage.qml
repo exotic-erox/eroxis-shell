@@ -5,6 +5,7 @@ import qs.config
 import qs.components
 import qs.services
 import "../../../components/BarStyles.js" as BarStyles
+import "../../../config/Palettes.js" as Palettes
 
 SettingsPage {
     pageId: "bar"
@@ -112,6 +113,35 @@ SettingsPage {
         }
     }
 
+    SettingsRow {
+        title: Tr.t("Bar color")
+        Row {
+            spacing: Theme.space10
+            Rectangle {
+                anchors.verticalCenter: parent.verticalCenter
+                width: 22; height: 22; radius: 11
+                color: Theme.glassTint
+                border { width: 1; color: Theme.rimOn(parent) }
+            }
+            Field {
+                visible: Palettes.isCustom(Config.theme.barColor)
+                anchors.verticalCenter: parent.verticalCenter
+                implicitWidth: 110
+                mono: true
+                text: Config.theme.barColor
+                invalid: text !== "" && !Palettes.isCustom(text)
+                onCommitted: t => { if (Palettes.isCustom(t)) { Config.theme.barColor = t.toLowerCase(); Config.saveSoon(); } }
+            }
+            Choice {
+                options: [{ value: "default", label: Tr.t("Default") }, { value: "wallpaper", label: Tr.t("Wallpaper") }, { value: "custom", label: Tr.t("Custom") }]
+                current: Palettes.isCustom(Config.theme.barColor) ? "custom" : Config.theme.barColor
+                onPicked: v => {
+                    Config.theme.barColor = v === "custom" ? String(Theme.glassTint).slice(0, 7) : v;
+                    Config.saveSoon();
+                }
+            }
+        }
+    }
     SettingsRow {
         title: Tr.t("Corners")
         Choice {

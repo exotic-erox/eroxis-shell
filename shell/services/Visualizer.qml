@@ -9,7 +9,7 @@ Singleton {
     id: root
 
     readonly property int count: 32
-    readonly property bool wanted: (Media.active?.isPlaying ?? false) && !LockState.locked
+    readonly property bool wanted: (Media.active?.isPlaying ?? false) && !LockState.locked && !GameMode.active
     property bool cavaMissing: false
     readonly property bool usingCava: wanted && !cavaMissing
     property var bars: []
@@ -21,7 +21,7 @@ Singleton {
         running: root.usingCava
         command: ["sh", "-c",
             'command -v cava >/dev/null || exit 127; f="${XDG_RUNTIME_DIR:-/tmp}/shell-cava.conf"; '
-            + `printf '%s\\n' '[general]' 'bars = ${root.count}' 'framerate = 40' 'sensitivity = 90' `
+            + `printf '%s\\n' '[general]' 'bars = ${root.count}' 'framerate = 30' 'sensitivity = 90' `
             + `'[output]' 'method = raw' 'raw_target = /dev/stdout' 'data_format = ascii' 'ascii_max_range = 100' `
             + `'bar_delimiter = 59' 'frame_delimiter = 10' '[smoothing]' 'noise_reduction = 70' > "$f"; exec cava -p "$f"`]
         stdout: SplitParser {
@@ -37,7 +37,7 @@ Singleton {
     }
     property real phase: 0
     Timer {
-        interval: 33
+        interval: 50
         repeat: true
         running: root.wanted && root.cavaMissing
         onTriggered: {

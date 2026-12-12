@@ -151,12 +151,17 @@ function isDark(pal) {
 
 function fit(color, dark) {
     var c = hsl(color);
-    return dark ? fromHsl(c.h, Math.min(0.92, Math.max(0.6, c.s)), 0.77)
-                : fromHsl(c.h, Math.min(0.92, Math.max(0.6, c.s)), 0.77);
+    return fromHsl(c.h, Math.min(0.92, Math.max(0.6, c.s)), dark ? 0.77 : 0.45);
 }
 
 function accent(pal, name) {
     return isCustom(name) ? fit(name, isDark(pal)) : (pal[name] || pal.blue);
+}
+
+function bar(color, dark, soft) {
+    var c = hsl(color);
+    var l = soft ? (dark ? 0.085 : 0.93) : Math.max(dark ? 0.02 : 0.8, Math.min(dark ? 0.24 : 0.98, c.l));
+    return fromHsl(c.h, soft ? Math.min(0.4, c.s * 0.6) : c.s, l);
 }
 
 function partnerOf(color) {

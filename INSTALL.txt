@@ -1,0 +1,31 @@
+Eroxis Shell 2.0.0
+
+Needs: an Arch-based system (Arch, CachyOS, EndeavourOS ...), Hyprland 0.55 or newer, sudo, internet for the packages.
+
+INSTALL (or update over an older version; your settings are kept)
+  1. unzip eroxis-shell-v.2.0.0.zip
+  2. cd eroxis-shell-v.2.0.0
+  3. ./install.sh
+  4. log out, choose Hyprland at the login screen
+
+  Already on 2.0.0 files and only want to put them in again:  ./install.sh --no-packages
+  Try it next to your current setup instead (tapes):         ./install.sh --tape
+
+USE
+  SUPER             control center and launcher (type to search)
+  SUPER+I           settings: new Wi-Fi page, Bar > Bar color, Idle & power > Game mode
+  SUPER+F1          every shortcut
+  Game mode         tile in the custom control center, Settings > Idle & power,
+                    or: qs -c eroxis ipc call gamemode toggle
+  Reload Hyprland   hyprctl reload
+
+REMOVE
+  ./install.sh --uninstall
+  Stops the shell and its services, deletes the installed shell, helpers and icons, and puts back your old Hyprland
+  configuration from ~/.config/eroxis-backup. Packages stay (remove them with pacman if you like).
+  To also forget the settings:  rm ~/.config/quickshell/settings.json
+
+IF SOMETHING IS OFF
+  Settings > About > Copy system info, and send it with your report.
+  Wallpaper: journalctl --user -u eroxis-wallpaper -b
+  Power modes: systemctl status power-profiles-daemon

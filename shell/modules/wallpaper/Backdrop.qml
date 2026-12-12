@@ -1,5 +1,7 @@
 import Quickshell
 import Quickshell.Io
+import Quickshell.Hyprland
+import Quickshell.Services.UPower
 import QtQuick
 import qs.config
 import "../../config/Wallpapers.js" as Walls
@@ -24,6 +26,18 @@ Scope {
     IpcHandler {
         target: "backdrop"
         function reapply(): void { root.show(true); }
+    }
+
+    Timer { id: checkSoon; interval: 1500; onTriggered: if (!waiting && !check.running) check.running = true }
+    Connections { target: UPower; function onOnBatteryChanged() { checkSoon.restart(); } }
+    Connections {
+        target: Hyprland
+        function onRawEvent(event) { if (/^(monitoradded|monitorremoved|configreloaded)/.test(event.name)) checkSoon.restart(); }
+    }
+    Process {
+        id: check
+        command: ["sh", "-c", 'f="$1"; [ -r "$f" ] || f="$2"; awww query 2>/dev/null | grep -v -F "image: $f" | grep -q . && echo stale', "sh", root.file, Config.defaultWallpaper]
+        stdout: StdioCollector { onStreamFinished: if (text.trim() === "stale") root.show(true) }
     }
 
     function show(instant) {

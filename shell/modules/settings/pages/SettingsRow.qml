@@ -53,6 +53,15 @@ Item {
         bottomRightRadius: r.last ? Theme.r(12) : 0
         border { width: 0 }
     }
+    HoverHandler { id: hover }
+    Rectangle {
+        anchors.fill: card
+        topLeftRadius: card.topLeftRadius; topRightRadius: card.topRightRadius
+        bottomLeftRadius: card.bottomLeftRadius; bottomRightRadius: card.bottomRightRadius
+        color: Theme.tint(card, Theme.text, 0.04)
+        opacity: hover.hovered ? 1 : 0
+        Behavior on opacity { Anim { duration: Theme.durationFast } }
+    }
     Rectangle {
         visible: !r.first
         anchors { top: parent.top; left: parent.left; right: parent.right; leftMargin: Theme.space16; rightMargin: Theme.space16 }

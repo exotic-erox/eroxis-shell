@@ -7,7 +7,7 @@ settings app. Dark by default, no color, nothing generic.
 It is made for **Arch Linux and Arch-based systems such as CachyOS** that run Hyprland. It installs on the system you
 already have; it is not an operating system.
 
-> **Version 0.1.0**, the first public release. Something wrong or missing? Open an issue, and paste what
+> **Version 2.0.0.** Something wrong or missing? Open an issue, and paste what
 > **Settings > About > Copy system info** gives you.
 
 ## What you get
